@@ -1,81 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>Matrix Chat</title>
 
-  <!-- Tailwind та Alpine -->
+  <!-- Tailwind & Alpine -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
 
-  <!-- Підключення стилів компонентів -->
+  <!-- Стилі компонентів -->
   <link rel="stylesheet" href="./login/login.css">
   <link rel="stylesheet" href="./sidebar/sidebar.css">
 
-  <!-- Підключення логіки компонентів -->
+  <!-- Логіка компонентів -->
   <script src="./login/login.js"></script>
   <script src="./sidebar/sidebar.js"></script>
+  <script src="./chat.js"></script>
 </head>
-
 <body class="bg-gray-100 flex items-center justify-center p-4">
-  <div x-data="chatApp()" class="chat-container bg-white rounded-lg shadow-lg flex w-full max-w-5xl">
+  <div x-data="chatApp()" class="chat-container bg-white rounded-lg shadow-lg flex w-full max-w-5xl min-h-[640px]">
+    <!-- Сайдбар -->
+    <div id="sidebar-container" class="w-64 border-r"></div>
 
-    <!-- Контейнер для сайдбару -->
-    <div id="sidebar-container"></div>
+    <!-- Основна зона -->
+    <div class="chat-area p-4 flex flex-col flex-1">
+      <!-- Логін -->
+      <div id="login-container" class="mb-4"></div>
 
-    <!-- Контейнер для логіну -->
-    <div class="chat-area p-4 flex flex-col">
-      <div id="login-container"></div>
+      <!-- Чат -->
+      <div id="chat-container" class="flex-1"></div>
     </div>
   </div>
 
-  <!-- Завантаження HTML шаблонів -->
+  <!-- Завантажувач шаблонів -->
   <script>
     document.addEventListener('DOMContentLoaded', () => {
-      // Завантаження login.html
+      // login.html з папки login/
       fetch('./login/login.html')
-        .then(response => response.text())
+        .then(r => r.text())
         .then(html => {
           document.getElementById('login-container').innerHTML = html;
-          console.log('✅ Login component loaded');
+          console.log('✅ login loaded');
         })
-        .catch(error => console.error('❌ Error loading login:', error));
+        .catch(err => console.error('❌ login load error:', err));
 
-      // Завантаження sidebar.html
+      // sidebar.html з папки sidebar/
       fetch('./sidebar/sidebar.html')
-        .then(response => response.text())
+        .then(r => r.text())
         .then(html => {
           document.getElementById('sidebar-container').innerHTML = html;
-          console.log('✅ Sidebar component loaded');
+          console.log('✅ sidebar loaded');
         })
-        .catch(error => console.error('❌ Error loading sidebar:', error));
+        .catch(err => console.error('❌ sidebar load error:', err));
+
+      // chat.html з кореня
+      fetch('./chat.html')
+        .then(r => r.text())
+        .then(html => {
+          document.getElementById('chat-container').innerHTML = html;
+          console.log('✅ chat loaded');
+        })
+        .catch(err => console.error('❌ chat load error:', err));
     });
   </script>
 
-  <!-- Стан програми -->
+  <!-- Стан/методи Alpine (скорочено; у тебе вже є повний) -->
   <script>
     function chatApp() {
       return {
-        username: '',
-        password: '',
-        accessToken: '',
-        userId: '',
-        roomId: '',
-        joinRoomId: '',
-        newRoomName: '',
-        newRoomId: '',
-        rooms: [],
-        messages: [],
-        newMessage: '',
-        inviteUser: '',
-        error: '',
-        lastSyncToken: '',
-        login,
-        createRoom,
-        fetchRoomsWithNames,
+        username: '', password: '',
+        accessToken: '', userId: '', roomId: '',
+        joinRoomId: '', newRoomName: '', newRoomId: '',
+        rooms: [], messages: [], newMessage: '', inviteUser: '',
+        error: '', lastSyncToken: '',
+        // методи повинні існувати глобально у login.js / sidebar.js / chat.js
+        login, createRoom, fetchRoomsWithNames,
+        joinRoom, inviteUserToRoom, getRoomName, switchRoom,
+        sendMessage, fetchMessages
       };
     }
   </script>
-
 </body>
 </html>
