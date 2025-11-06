@@ -1,17 +1,20 @@
-.sidebar {
-  min-width: 250px;
+/* Список кімнат із прокруткою */
+.sidebar-list {
+  height: 76vh;          /* висота блоку зі списком */
+  overflow-y: scroll;    /* вертикальна прокрутка */
 }
 
-.room-list li {
+/* Оформлення елементів списку */
+.sidebar-list li {
   padding: 8px;
   transition: background-color 0.2s;
 }
 
-.room-list li:hover {
+.sidebar-list li:hover {
   background-color: #e0e7ff;
 }
 
-.room-list li.active {
+.sidebar-list li.active {
   background-color: #bfdbfe;
   font-weight: 500;
 }

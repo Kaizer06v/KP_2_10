@@ -1,84 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8">
   <title>Matrix Chat</title>
-
-  <!-- Tailwind & Alpine -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/alpinejs" defer></script>
-
-  <!-- Стилі компонентів -->
-  <link rel="stylesheet" href="./login/login.css">
-  <link rel="stylesheet" href="./sidebar/sidebar.css">
-
-  <!-- Логіка компонентів -->
   <script src="./login/login.js"></script>
   <script src="./sidebar/sidebar.js"></script>
   <script src="./chat.js"></script>
+  <script src="./user/user.js"></script>
+  <link rel="stylesheet" href="./sidebar/sidebar.css">
+  <link rel="stylesheet" href="index.css">
+
+
 </head>
-<body class="bg-gray-100 flex items-center justify-center p-4">
-  <div x-data="chatApp()" class="chat-container bg-white rounded-lg shadow-lg flex w-full max-w-5xl min-h-[640px]">
-    <!-- Сайдбар -->
-    <div id="sidebar-container" class="w-64 border-r"></div>
 
-    <!-- Основна зона -->
-    <div class="chat-area p-4 flex flex-col flex-1">
-      <!-- Логін -->
-      <div id="login-container" class="mb-4"></div>
 
-      <!-- Чат -->
-      <div id="chat-container" class="flex-1"></div>
+
+<body class="index-container bg-gray-100 flex justify-center">
+  <div x-data="chatApp()" :class="accessToken ? '' : 'items-center'" class="flex w-full">
+    <div id="sidebar-container"></div>
+
+    <!-- Контейнер для основної області чату -->
+    <div class="chat-area p-4 flex flex-col">
+
+      <!-- Контейнер для логіну -->
+      <div id="login-container"></div>
+
+      <!-- Контейнер для чату -->
+      <div id="chat-container" class="chat-container"></div>
+
     </div>
+    <div id = "user-container" class = "user-container"></div>
   </div>
 
-  <!-- Завантажувач шаблонів -->
-  <script>
+<script>
+ // Завантаження HTML-шаблонів після завантаження DOM
     document.addEventListener('DOMContentLoaded', () => {
-      // login.html з папки login/
+       // Завантаження login.html
       fetch('./login/login.html')
-        .then(r => r.text())
+        .then(response => response.text())
         .then(html => {
           document.getElementById('login-container').innerHTML = html;
-          console.log('✅ login loaded');
         })
-        .catch(err => console.error('❌ login load error:', err));
+        .catch(error => console.error('Error loading login:', error));
 
-      // sidebar.html з папки sidebar/
+
+      // Завантаження sidebar.html
       fetch('./sidebar/sidebar.html')
-        .then(r => r.text())
+        .then(response => response.text())
         .then(html => {
           document.getElementById('sidebar-container').innerHTML = html;
-          console.log('✅ sidebar loaded');
         })
-        .catch(err => console.error('❌ sidebar load error:', err));
-
-      // chat.html з кореня
+        .catch(error => console.error('Error loading sidebar:', error));
+        
+      // Завантаження chat.html
       fetch('./chat.html')
-        .then(r => r.text())
+        .then(response => response.text())
         .then(html => {
           document.getElementById('chat-container').innerHTML = html;
-          console.log('✅ chat loaded');
         })
-        .catch(err => console.error('❌ chat load error:', err));
-    });
-  </script>
-
-  <!-- Стан/методи Alpine (скорочено; у тебе вже є повний) -->
-  <script>
-    function chatApp() {
-      return {
-        username: '', password: '',
-        accessToken: '', userId: '', roomId: '',
-        joinRoomId: '', newRoomName: '', newRoomId: '',
-        rooms: [], messages: [], newMessage: '', inviteUser: '',
-        error: '', lastSyncToken: '',
-        // методи повинні існувати глобально у login.js / sidebar.js / chat.js
-        login, createRoom, fetchRoomsWithNames,
-        joinRoom, inviteUserToRoom, getRoomName, switchRoom,
-        sendMessage, fetchMessages
-      };
-    }
-  </script>
+       
+        
+        .catch(error => console.error('Error loading chat:', error));
+    fetch('./user/user.html')
+        .then(response => response.text())
+        .then(html => {
+          document.getElementById('user-container').innerHTML = html;
+        })
+        .catch(error => console.error('Error loading user:', error));
+    
+      });
+    
+</script>
+<!---END LOAD COMPONENT-->
+<script>
+function chatApp() {
+  return {
+    username: '',
+    password: '',
+    accessToken: '',
+    userId: '',
+    roomId: '',
+    joinRoomId: '',
+    newRoomName: '',
+    newRoomId: '',
+    rooms: [],
+    messages: [],
+    newMessage: '',
+    inviteUser: '',
+    error: '',
+    lastSyncToken: '',
+    login,
+    createRoom,
+    fetchRoomsWithNames,
+    joinRoom,
+    inviteUserToRoom,
+    getRoomName,
+    switchRoom,
+    sendMessage,
+    fetchMessages,
+    fetchRoomMembers, // ← Додаємо
+  }
+}
+</script>
 </body>
 </html>

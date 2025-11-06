@@ -22,3 +22,10 @@
 .login-form button:hover {
   background-color: #2563eb;
 }
+
+#login-container {
+    width: 400px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+}
