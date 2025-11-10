@@ -18,3 +18,22 @@
   background-color: #bfdbfe;
   font-weight: 500;
 }
+/* --- Стиль для синьої кнопки "Видалити" --- */
+.sidebar-list li button {
+  padding: 3px 10px;
+  border-radius: 6px;
+  background-color: #dbeafe;       
+  color: #1d4ed8;                  
+  font-weight: 600;
+  font-size: 0.8rem;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+.sidebar-list li button:hover {
+  background-color: #2563eb;       
+  color: #ffffff;                  
+  transform: scale(1.05);
+  box-shadow: 0 0 6px rgba(37, 99, 235, 0.4);
+}
