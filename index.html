@@ -35,6 +35,15 @@
   </div>
 
 <script>
+  // Запитуємо дозвіл на показ нотифікацій при першому заході
+  document.addEventListener('DOMContentLoaded', () => {
+    if (typeof Notification !== 'undefined' && Notification.permission === 'default') {
+      Notification.requestPermission().catch(() => {});
+    }
+  });
+</script>
+  
+<script>
  // Завантаження HTML-шаблонів після завантаження DOM
     document.addEventListener('DOMContentLoaded', () => {
        // Завантаження login.html
@@ -91,6 +100,7 @@ function chatApp() {
     inviteUser: '',
     error: '',
     lastSyncToken: '',
+    roomMembers: [],
     login,
     createRoom,
     fetchRoomsWithNames,
@@ -103,7 +113,15 @@ function chatApp() {
     fetchRoomMembers, 
     leaveRoom,
     kickUser, 
-  }
+    editMode: null,
+    editText: '',
+    startEdit,
+    cancelEdit,
+    saveEdit,
+    deleteMessage,
+    showDesktopNotification,
+    playNotificationSound,
+}
 }
 </script>
 </body>

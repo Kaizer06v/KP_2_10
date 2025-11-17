@@ -19,12 +19,62 @@
     <!-- Список повідомлень -->
     <div id="messages" class="flex-1 overflow-y-auto mb-4 p-2 bg-gray-50 rounded border border-gray-200 h-[500px]">
       <template x-if="messages.length === 0">
-        <p class="text-gray-500 text-center">No messages yet. Start the conversation!</p>
+        <p class="text-gray-500 text-center">
+          No messages yet. Start the conversation!
+        </p>
       </template>
+
+      <!-- ОНОВЛЕНИЙ БЛОК ПОВІДОМЛЕНЬ З EDIT/DELETE -->
       <template x-for="msg in messages" :key="msg.id">
-        <div class="mb-2">
-          <strong x-text="msg.sender === userId ? 'You' : msg.sender.split(':')[0].substring(1) + ':'"></strong>
-          <span x-text="msg.body" class="ml-2"></span>
+        <div class="mb-2 p-2 rounded hover:bg-gray-100 group relative" :data-edit="msg.id">
+          <div class="flex items-start justify-between">
+            <div class="flex-1">
+              <strong
+                x-text="msg.sender === userId ? 'You' : msg.sender.split(':')[0].substring(1) + ':'">
+              </strong>
+              <span x-text="msg.body" class="ml-2 break-words"></span>
+              <span x-show="msg.edited" class="text-xs text-gray-500 ml-2">(edited)</span>
+            </div>
+
+            <!-- Кнопки тільки для своїх повідомлень -->
+            <template x-if="msg.sender === userId">
+              <div class="hidden group-hover:flex space-x-1 ml-2">
+                <button
+                  @click="startEdit(msg.id, msg.body)"
+                  class="text-xs text-blue-600 hover:underline">
+                  Edit
+                </button>
+                <button
+                  @click="deleteMessage(msg.id)"
+                  class="text-xs text-red-600 hover:underline">
+                  Delete
+                </button>
+              </div>
+            </template>
+          </div>
+
+          <!-- Поле редагування -->
+          <div x-show="editMode === msg.id" class="mt-2">
+            <textarea
+              x-model="editText"
+              @keyup.enter="saveEdit(msg.id)"
+              @keyup.escape="cancelEdit()"
+              class="w-full p-1 border rounded text-sm resize-none"
+              rows="2">
+            </textarea>
+            <div class="flex space-x-1 mt-1">
+              <button
+                @click="saveEdit(msg.id)"
+                class="text-xs bg-green-600 text-white px-2 py-1 rounded">
+                Save
+              </button>
+              <button
+                @click="cancelEdit()"
+                class="text-xs bg-gray-400 text-white px-2 py-1 rounded">
+                Cancel
+              </button>
+            </div>
+          </div>
         </div>
       </template>
     </div>
@@ -35,18 +85,24 @@
         class="message-input border p-2 w-full mb-2 rounded resize-y focus:outline-none focus:ring-2 focus:ring-blue-500">
       </textarea>
       <button @click="sendMessage()" 
-              class="bg-green-500 text-white p-2 w-full rounded hover:bg-green-600 transition">Send</button>
+              class="bg-green-500 text-white p-2 w-full rounded hover:bg-green-600 transition">
+        Send
+      </button>
     </div>
 
     <!-- Запрошення та приєднання -->
     <div class="space-y-2">
       <div>
         <input x-model="inviteUser" placeholder="Invite user (e.g., @user:matrix.org)" class="border p-2 w-full mb-1 rounded">
-        <button @click="inviteUserToRoom()" class="bg-purple-500 text-white p-2 w-full rounded hover:bg-purple-600 transition">Invite</button>
+        <button @click="inviteUserToRoom()" class="bg-purple-500 text-white p-2 w-full rounded hover:bg-purple-600 transition">
+          Invite
+        </button>
       </div>
       <div>
         <input x-model="joinRoomId" placeholder="Room ID to join (e.g., !roomId:matrix.org)" class="border p-2 w-full mb-1 rounded">
-        <button @click="joinRoom()" class="bg-yellow-500 text-white p-2 w-full rounded hover:bg-yellow-600 transition">Join Room</button>
+        <button @click="joinRoom()" class="bg-yellow-500 text-white p-2 w-full rounded hover:bg-yellow-600 transition">
+          Join Room
+        </button>
       </div>
     </div>
   </div>
